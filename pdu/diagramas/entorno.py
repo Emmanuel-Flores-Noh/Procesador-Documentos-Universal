@@ -49,6 +49,52 @@ def faltan_dependencias() -> bool:
     return buscar_mmdc() is None
 
 
+MENSAJE_DRAWIO_FALTANTE = (
+    "Se necesita draw.io Desktop para compilar diagramas .drawio.\n"
+    "  Arch/CachyOS:  sudo pacman -S drawio-desktop\n"
+    "  Otros sistemas: https://github.com/jgraph/drawio-desktop/releases\n"
+    "  O indica su ruta con la variable de entorno DRAWIO_PATH."
+)
+
+
+def _rutas_drawio_plataforma() -> list[str]:
+    if sys.platform == "darwin":
+        return ["/Applications/draw.io.app/Contents/MacOS/draw.io"]
+    if os.name == "nt":
+        rutas = []
+        for variable in ("PROGRAMFILES", "LOCALAPPDATA"):
+            base = os.environ.get(variable)
+            if base:
+                rutas += [
+                    os.path.join(base, "draw.io", "draw.io.exe"),
+                    os.path.join(base, "Programs", "draw.io", "draw.io.exe"),
+                ]
+        return rutas
+    return ["/opt/drawio/drawio", "/usr/bin/drawio", "/usr/local/bin/drawio"]
+
+
+@functools.lru_cache(maxsize=1)
+def buscar_drawio() -> str | None:
+    """Ruta de draw.io Desktop: $DRAWIO_PATH, PATH del sistema o rutas de instalación habituales."""
+    candidatos = [os.environ.get("DRAWIO_PATH"), shutil.which("drawio"), shutil.which("draw.io")]
+    candidatos += _rutas_drawio_plataforma()
+    return next((c for c in candidatos if c and es_ejecutable(c)), None)
+
+
+def prefijo_sin_pantalla() -> list[str]:
+    """``["xvfb-run", "-a"]`` si draw.io (Electron) no tendría pantalla en Linux; si no, vacío.
+
+    En un escritorio normal no hace falta; en servidores o CI sin X/Wayland
+    Electron no arranca sin un servidor gráfico virtual.
+    """
+    if not sys.platform.startswith("linux"):
+        return []
+    if os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"):
+        return []
+    xvfb = shutil.which("xvfb-run")
+    return [xvfb, "-a"] if xvfb else []
+
+
 def _rutas_navegador_plataforma() -> list[str]:
     if sys.platform == "darwin":
         return [

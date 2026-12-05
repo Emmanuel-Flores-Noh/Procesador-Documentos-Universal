@@ -6,9 +6,17 @@ import re
 from pathlib import Path
 from urllib.parse import unquote
 
-from ..nucleo.patrones import PATRON_HTML_IMG, PATRON_IMG, PATRON_MMD, es_url_externa
+from ..nucleo.patrones import (
+    EXTENSIONES_DIAGRAMA,
+    PATRON_DIAGRAMA,
+    PATRON_HTML_IMG,
+    PATRON_IMG,
+    PATRON_MMD,
+    es_url_externa,
+)
 
 __all__ = [
+    "PATRON_DIAGRAMA",
     "PATRON_HTML_IMG",
     "PATRON_IMG",
     "PATRON_MMD",
@@ -49,27 +57,29 @@ def _separar_destino(destino: str) -> tuple[str, str]:
 
 
 def _reemplazar_diagrama(match: re.Match, directorio: str, extension: str) -> str:
+    """Funciona con `PATRON_DIAGRAMA` (grupo 3 = extensión fuente) y con `PATRON_MMD`."""
     nombre_base = os.path.basename(match.group(2))
+    fuente = match.group(3) if match.re.groups >= 3 else "mmd"
     ruta = os.path.abspath(os.path.join(directorio, f"{nombre_base}.{extension}"))
     if not os.path.exists(ruta):
-        print(f"  [Advertencia] Falta el {extension.upper()} compilado de '{nombre_base}.mmd' ({ruta}).")
+        print(f"  [Advertencia] Falta el {extension.upper()} compilado de '{nombre_base}.{fuente}' ({ruta}).")
     return f"![{match.group(1)}]({Path(ruta).as_uri()})"
 
 
 def reemplazar_diagramas_por_svg(match: re.Match, dir_svg: str) -> str:
-    """``![alt](x.mmd)`` -> ``![alt](file:///.../svg/x.svg)`` (vectorial, sin pérdida de calidad)."""
+    """``![alt](x.mmd|x.drawio)`` -> ``![alt](file:///.../svg/x.svg)`` (vectorial, sin pérdida de calidad)."""
     return _reemplazar_diagrama(match, dir_svg, "svg")
 
 
 def reemplazar_diagramas_por_png(match: re.Match, dir_png: str) -> str:
-    """``![alt](x.mmd)`` -> ``![alt](file:///.../png/x.png)``."""
+    """``![alt](x.mmd|x.drawio)`` -> ``![alt](file:///.../png/x.png)``."""
     return _reemplazar_diagrama(match, dir_png, "png")
 
 
 def reemplazar_imagenes_locales(match: re.Match, subcarpeta: str) -> str:
     """Convierte imágenes Markdown relativas en URIs absolutas respecto a `subcarpeta`."""
     url, titulo = _separar_destino(match.group(2).strip())
-    if es_url_externa(url) or url.lower().endswith(".mmd"):
+    if es_url_externa(url) or url.lower().endswith(EXTENSIONES_DIAGRAMA):
         return match.group(0)
     return f"![{match.group(1)}]({_uri_local(url, subcarpeta)}{titulo})"
 

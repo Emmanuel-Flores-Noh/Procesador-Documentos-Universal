@@ -59,7 +59,7 @@ DESCRIPCION = """\
 Crea la estructura de carpetas que espera pdu:
 
   <ruta>/
-    diagramas/    archivos .mmd
+    diagramas/    archivos .mmd y .drawio
     markdown/     una subcarpeta por documento con sus .md
     extras/       imágenes y otros recursos
 

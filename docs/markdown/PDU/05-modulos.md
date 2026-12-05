@@ -12,18 +12,18 @@
 - `contextos.py`: dataclasses que fluyen por las tuberías.
 - `filtros.py`: motor genérico de Pipes and Filters.
 - `bloques_codigo.py`: protección y restauración (en una sola pasada) de bloques de código.
-- `patrones.py`: expresiones regulares compartidas (`PATRON_MMD`, `PATRON_IMG`, `PATRON_HTML_IMG`) y `es_url_externa()`.
+- `patrones.py`: expresiones regulares compartidas (`PATRON_DIAGRAMA`, `PATRON_MMD`, `PATRON_IMG`, `PATRON_HTML_IMG`) y `es_url_externa()`.
 - `ayuda.py`: `crear_parser()` con textos en español y la opción común `-j/--jobs`.
 - `errores.py`: excepciones del procesador.
 
 ## `diagramas/`
 
-- `entorno.py`: detección (cacheada) de `mmdc` y del navegador; configuración de Puppeteer en `<data_dir>/puppeteer-config.json`.
-- `compilador.py`: compilación de un diagrama y `compilar_varios()` en paralelo.
+- `entorno.py`: detección (cacheada) de `mmdc`, draw.io Desktop y del navegador; `xvfb-run` si no hay pantalla; configuración de Puppeteer en `<data_dir>/puppeteer-config.json`.
+- `compilador.py`: compilación de un diagrama Mermaid (`mmdc`) o draw.io (`compilar_drawio`) y `compilar_varios()` en paralelo.
 - `descubrimiento.py`: búsqueda, resolución y comprobación de diagramas al día.
 - `filtros.py`: filtros de la etapa.
 - `tuberia.py`: tuberías autónoma y por documento.
-- `cli.py`: subcomando `pdu mermaid`.
+- `cli.py`: subcomando `pdu mermaid` (alias `pdu drawio`).
 
 ## `latex/`
 

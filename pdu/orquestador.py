@@ -36,7 +36,7 @@ def ejecutar_pipeline(entrada, out_dir=None, diagramas_out=None, estilo=None, *,
 
     dir_diagramas = os.path.join(docs_dir, "diagramas")
     if os.path.isdir(dir_diagramas):
-        _titulo("Etapa 1/2: diagramas Mermaid")
+        _titulo("Etapa 1/2: diagramas (Mermaid y draw.io)")
         ok, _ = ejecutar_diagramas_autonomo(
             dir_diagramas, diagramas_out, docs_dir=docs_dir, forzar=forzar, trabajos=trabajos
         )

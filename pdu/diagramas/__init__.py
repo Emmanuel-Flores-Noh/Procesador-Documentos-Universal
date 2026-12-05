@@ -1,7 +1,8 @@
-"""Etapa 1: diagramas Mermaid (.mmd -> PNG, PDF y SVG)."""
+"""Etapa 1: diagramas Mermaid (.mmd) y draw.io (.drawio) -> PNG, PDF y SVG."""
 from ..nucleo.rutas import preparar_directorios
-from .compilador import compilar_diagrama, compilar_varios
+from .compilador import compilar_diagrama, compilar_drawio, compilar_varios
 from .entorno import (
+    buscar_drawio,
     buscar_mmdc,
     buscar_navegador,
     faltan_dependencias,
@@ -11,9 +12,11 @@ from .entorno import (
 from .tuberia import compilar_diagramas_requeridos, ejecutar_diagramas_autonomo, procesar_diagramas
 
 __all__ = [
+    "buscar_drawio",
     "buscar_mmdc",
     "buscar_navegador",
     "compilar_diagrama",
+    "compilar_drawio",
     "compilar_diagramas_requeridos",
     "compilar_varios",
     "ejecutar_diagramas_autonomo",

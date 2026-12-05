@@ -14,7 +14,7 @@ comandos ejecutar.
 
 ```
 docs/
-  diagramas/            .mmd compartidos (ver skill crear-diagrama-mermaid)
+  diagramas/            .mmd y .drawio compartidos (ver skill crear-diagrama-mermaid)
   markdown/
     <Documento>/        cada subcarpeta genera <Documento>.pdf
       01-introduccion.md
@@ -62,6 +62,11 @@ pdu busca el archivo en este orden: `docs/diagramas/<ref>.mmd`, la carpeta del
 documento, `docs/<ref>.mmd` y `docs/diagramas/<nombre>.mmd`. Lo habitual es poner
 solo el nombre y guardar el `.mmd` en `docs/diagramas/`. Para crear el diagrama sigue la
 skill `crear-diagrama-mermaid`. Si el diagrama no existe, créalo o avisa al usuario.
+
+**Diagramas draw.io.** Igual que Mermaid, pero con extensión `.drawio`
+(`![Red del campus](red-campus.drawio)`); pdu los busca en los mismos sitios y
+exporta solo la primera página. No los escribas a mano: los crea el usuario con
+draw.io. Un `.drawio.svg` o `.drawio.png` es una imagen normal (ver abajo).
 
 **Imágenes.** Las rutas relativas se resuelven **desde la carpeta del documento**
 (`docs/markdown/<Documento>/`):

@@ -17,7 +17,7 @@ Si se escribe mal un comando, `pdu` sugiere el más parecido (por ejemplo, `pdu 
 | Comando      | Alias                                      | Descripción                                   |
 |--------------|--------------------------------------------|-----------------------------------------------|
 | `all`        | `todo`, `pipeline`, `0`                    | Pipeline completo hasta PDF.                  |
-| `mermaid`    | `diagramas`, `diagrama`, `diagrams`, `1`   | Diagramas `.mmd` a PNG, PDF y SVG.            |
+| `mermaid`    | `diagramas`, `diagrama`, `diagrams`, `drawio`, `1` | Diagramas `.mmd` y `.drawio` a PNG, PDF y SVG. |
 | `latex`      | `2`                                        | Fórmulas LaTeX a SVG.                         |
 | `markdown`   | `md`, `3`                                  | Documentos Markdown a PDF.                    |
 | `estructura` | `init`                                     | Crea la estructura de carpetas `docs/`.       |
@@ -37,6 +37,7 @@ pdu docs --forzar -j 2
 ```bash
 pdu mermaid diagrama.mmd
 pdu mermaid docs/diagramas -o salida
+pdu drawio red.drawio
 pdu latex --expr "E = mc^2"
 pdu latex --expr "\frac{a}{b}" --inline -o fraccion.svg
 pdu latex documento.md --stdout
@@ -53,7 +54,7 @@ pdu markdown --listar-estilos
 | `-s`, `--estilo`       | `all`, `markdown`           | Nombre de estilo o ruta a un `.css`.                       |
 | `--diagramas-out`      | `all`, `markdown`           | Carpeta de diagramas compilados (por defecto `<salida>/diagramas`). |
 | `-f`, `--forzar`       | `all`, `mermaid`            | Recompila los diagramas aunque estén al día.               |
-| `-j`, `--jobs N`       | `all`, `mermaid`, `markdown`| Procesos `mmdc` simultáneos (por defecto `min(4, núcleos)`).|
+| `-j`, `--jobs N`       | `all`, `mermaid`, `markdown`| Diagramas compilados en paralelo (por defecto `min(4, núcleos)`).|
 
 ## Generar estructura de proyecto
 
@@ -67,15 +68,18 @@ pdu estructura docs/MiProyecto --no-confirmation   # o -nc / -y
 - Un solo archivo de entrada: se guarda en el directorio actual con el nombre original.
 - Un directorio: se crea `./out` en el directorio actual (también para `pdu all`).
 - Se puede definir la carpeta de salida con `-o` / `--out`.
-- Los diagramas cuyo PNG, PDF y SVG son más recientes que el `.mmd` no se recompilan.
+- Los diagramas cuyo PNG, PDF y SVG son más recientes que el `.mmd` o `.drawio` no se recompilan.
+- De los `.drawio` solo se exporta la primera página.
+- Las salidas se nombran como el archivo fuente: no uses el mismo nombre para un `.mmd` y un `.drawio`.
 
 ## Variables de entorno
 
 | Variable                    | Uso                                                   |
 |-----------------------------|-------------------------------------------------------|
 | `PDU_DATA_DIR`              | Directorio de datos (estilos, binarios).              |
-| `PDU_JOBS`                  | Número de procesos `mmdc` por defecto.                |
+| `PDU_JOBS`                  | Diagramas compilados en paralelo por defecto.         |
 | `MMDC_PATH`, `PDU_BIN`      | Ruta de Mermaid CLI o carpeta que lo contiene.        |
 | `PUPPETEER_EXECUTABLE_PATH` | Navegador que usa Mermaid CLI.                        |
+| `DRAWIO_PATH`               | Ruta del ejecutable de draw.io Desktop.               |
 
 ![Flujo de la CLI](flujo-cli.mmd)

@@ -26,7 +26,7 @@ La ayuda general, los alias y las sugerencias ante errores se generan a partir d
 ## Rendimiento
 
 - No importar dependencias pesadas (WeasyPrint, ziamath) a nivel de módulo en código que use la CLI.
-- Los diagramas se compilan en paralelo (`-j`) y solo cuando el `.mmd` es más reciente que sus salidas.
+- Los diagramas se compilan en paralelo (`-j`) y solo cuando el `.mmd` o `.drawio` es más reciente que sus salidas.
 
 ## Estilos de usuario
 

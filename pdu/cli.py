@@ -29,8 +29,8 @@ class Comando:
 COMANDOS: tuple[Comando, ...] = (
     Comando("all", ("todo", "pipeline", "0"),
             "Pipeline completo: diagramas, LaTeX y Markdown -> PDF.", ".cli:main_all"),
-    Comando("mermaid", ("diagramas", "diagrama", "diagrams", "diagram", "1"),
-            "Compila diagramas Mermaid (.mmd) a PNG, PDF y SVG.", ".diagramas.cli:main"),
+    Comando("mermaid", ("diagramas", "diagrama", "diagrams", "diagram", "drawio", "1"),
+            "Compila diagramas Mermaid (.mmd) y draw.io (.drawio) a PNG, PDF y SVG.", ".diagramas.cli:main"),
     Comando("latex", ("2",),
             "Renderiza fórmulas LaTeX a SVG (expresión o Markdown).", ".latex.cli:main"),
     Comando("markdown", ("md", "3"),
@@ -55,7 +55,7 @@ def _texto_ayuda() -> str:
 uso: pdu [comando] [opciones] [entrada]
 
 Procesador universal de documentos {__version__}: convierte documentación técnica
-(diagramas Mermaid, fórmulas LaTeX y Markdown) en PDF.
+(diagramas Mermaid y draw.io, fórmulas LaTeX y Markdown) en PDF.
 
 comandos:
 {filas}
@@ -68,7 +68,8 @@ opciones globales:
   -V, --version     muestra la versión
 
 estructura esperada de docs/:
-  docs/diagramas/*.mmd          diagramas, referenciados como ![t](nombre.mmd)
+  docs/diagramas/*.mmd          diagramas Mermaid, referenciados como ![t](nombre.mmd)
+  docs/diagramas/*.drawio       diagramas draw.io, referenciados como ![t](nombre.drawio)
   docs/markdown/<Doc>/*.md      cada subcarpeta genera <Doc>.pdf
   docs/extras/                  recursos adicionales (imágenes, etc.)
 
@@ -79,8 +80,9 @@ reglas de salida:
 
 variables de entorno:
   PDU_DATA_DIR                  directorio de datos (estilos/, bin/)
-  PDU_JOBS                      procesos mmdc simultáneos por defecto
+  PDU_JOBS                      diagramas compilados en paralelo por defecto
   MMDC_PATH, PDU_BIN            ruta de Mermaid CLI o carpeta que lo contiene
+  DRAWIO_PATH                   ruta del ejecutable de draw.io Desktop
   PUPPETEER_EXECUTABLE_PATH     navegador usado por Mermaid CLI
 
 ejemplos:

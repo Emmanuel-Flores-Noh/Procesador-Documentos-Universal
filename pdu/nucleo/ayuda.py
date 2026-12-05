@@ -36,7 +36,7 @@ def agregar_opcion_trabajos(parser: argparse.ArgumentParser) -> None:
         dest="trabajos",
         type=_entero_positivo,
         metavar="N",
-        help="procesos mmdc simultáneos (por defecto: $PDU_JOBS o min(4, núcleos))",
+        help="diagramas compilados en paralelo (por defecto: $PDU_JOBS o min(4, núcleos))",
     )
 
 

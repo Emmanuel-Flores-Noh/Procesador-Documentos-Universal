@@ -1,6 +1,9 @@
 # pdu — Procesador Universal de Documentos
 
-CLI para procesar diagramas Mermaid, fórmulas LaTeX y documentos Markdown a PDF.
+CLI para procesar diagramas Mermaid y draw.io, fórmulas LaTeX y documentos Markdown a PDF.
+
+Para los diagramas `.drawio` hace falta [draw.io Desktop](https://github.com/jgraph/drawio-desktop/releases)
+(en Arch/CachyOS: `sudo pacman -S drawio-desktop`).
 
 ## Instalación
 

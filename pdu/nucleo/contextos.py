@@ -16,14 +16,24 @@ class Documento:
 @dataclass
 class Diagrama:
     referencia: str
-    ruta_mmd: str
+    ruta_origen: str  # archivo fuente: .mmd (Mermaid) o .drawio (draw.io)
     ruta_png: str = ""
     ruta_pdf: str = ""
     ruta_svg: str = ""
 
     @property
     def nombre(self) -> str:
-        return os.path.basename(self.ruta_mmd)
+        return os.path.basename(self.ruta_origen)
+
+    @property
+    def tipo(self) -> str:
+        """``"drawio"`` o ``"mermaid"`` según la extensión del archivo fuente."""
+        return "drawio" if self.ruta_origen.lower().endswith(".drawio") else "mermaid"
+
+    @property
+    def ruta_mmd(self) -> str:
+        """Alias de compatibilidad de `ruta_origen`."""
+        return self.ruta_origen
 
 
 @dataclass
@@ -38,6 +48,7 @@ class ContextoDiagramas:
     diagramas: list[Diagrama] = field(default_factory=list)
     pendientes: list[Diagrama] = field(default_factory=list)
     mmdc: str | None = None
+    drawio: str | None = None
     config_puppeteer: str | None = None
     config_mermaid: str | None = None
     dependencias_ok: bool = True

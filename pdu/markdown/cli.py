@@ -11,7 +11,7 @@ from .estilos import directorio_estilos_usuario, estilos_disponibles
 DESCRIPCION = """\
 Convierte documentos Markdown a PDF (HTML + CSS con WeasyPrint). Por cada
 documento se concatenan sus .md en orden alfabético con un salto de página
-entre archivos, se compilan los diagramas .mmd referenciados que falten, se
+entre archivos, se compilan los diagramas .mmd y .drawio referenciados que falten, se
 renderizan las fórmulas LaTeX y se aplica el estilo CSS elegido."""
 
 EPILOGO = """\

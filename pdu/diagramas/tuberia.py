@@ -19,7 +19,7 @@ from .filtros import (
 
 
 def construir_tuberia_autonoma(origen, forzar: bool = False) -> Tuberia:
-    """Compila los .mmd de una carpeta (o lista de archivos). `mmdc` es obligatorio."""
+    """Compila los diagramas de una carpeta (o lista de archivos). `mmdc`/draw.io son obligatorios."""
     return Tuberia(
         "diagramas",
         [
@@ -33,7 +33,7 @@ def construir_tuberia_autonoma(origen, forzar: bool = False) -> Tuberia:
 
 
 def construir_tuberia_documento() -> Tuberia:
-    """Compila solo los diagramas referenciados por un documento. `mmdc` es opcional."""
+    """Compila solo los diagramas referenciados por un documento. `mmdc`/draw.io son opcionales."""
     return Tuberia(
         "diagramas-documento",
         [
@@ -73,7 +73,7 @@ def ejecutar_diagramas_autonomo(
     try:
         construir_tuberia_autonoma(origen, forzar=forzar).ejecutar(ctx)
     except ErrorProcesador as e:
-        if ctx.dependencias_ok:  # el mensaje de mmdc faltante ya se mostró
+        if ctx.dependencias_ok:  # el mensaje de la dependencia faltante ya se mostró
             print(f"Error: {e}")
         return False, ctx
     return ctx.fallidos == 0, ctx
@@ -95,7 +95,7 @@ def compilar_diagramas_requeridos(archivos_md, docs_dir, subcarpeta, diagramas_o
 
 
 def procesar_diagramas(dir_diagramas, out_png, out_pdf, config_puppeteer=None, mmdc=None, out_svg=None):
-    """Compatibilidad con la API antigua: compila todos los .mmd de `dir_diagramas`.
+    """Compatibilidad con la API antigua: compila todos los diagramas de `dir_diagramas`.
 
     Sin `out_svg`, el SVG se guarda en ``svg/`` junto a la carpeta de los PNG.
     """
