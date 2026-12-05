@@ -119,3 +119,19 @@ def test_tokens_del_tema_prevalecen_sobre_paleta():
     # La paleta base va antes: el token del tema gana por cascada y el resto se conserva.
     assert html.index(".codehilite .k {") < html.index(css_tema)
     assert ".codehilite .s " in html
+
+
+def test_imagen_con_espacios_codificados(tmp_path, capsys):
+    import re
+
+    from pdu.markdown.imagenes import PATRON_HTML_IMG, PATRON_IMG, reemplazar_imagenes_locales, reemplazar_src_html
+
+    (tmp_path / "Figura 34.png").write_bytes(b"png")
+    uri = (tmp_path / "Figura 34.png").as_uri()
+
+    md = PATRON_IMG.sub(lambda m: reemplazar_imagenes_locales(m, str(tmp_path)), "![Fallo](Figura%2034.png)")
+    html = PATRON_HTML_IMG.sub(lambda m: reemplazar_src_html(m, str(tmp_path)), '<img src="Figura%2034.png">')
+
+    assert uri in md and "%2520" not in md
+    assert uri in html
+    assert "Advertencia" not in capsys.readouterr().out

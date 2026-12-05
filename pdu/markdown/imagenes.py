@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 import re
 from pathlib import Path
+from urllib.parse import unquote
 
 from ..nucleo.patrones import PATRON_HTML_IMG, PATRON_IMG, PATRON_MMD, es_url_externa
 
@@ -21,8 +22,13 @@ _PATRON_TITULO = re.compile(r'^(.*?)\s+(["\'].*?["\'])$')
 
 
 def _uri_local(ruta_relativa: str, base: str) -> str:
-    """URI file:// de una ruta relativa a `base`, avisando si el archivo no existe."""
-    ruta_absoluta = os.path.abspath(os.path.join(base, ruta_relativa))
+    """URI file:// de una ruta relativa a `base`, avisando si el archivo no existe.
+
+    La ruta se decodifica antes (``Figura%201.png`` -> ``Figura 1.png``) porque en
+    Markdown los espacios y otros caracteres se escriben codificados; ``as_uri()``
+    los vuelve a codificar una sola vez.
+    """
+    ruta_absoluta = os.path.abspath(os.path.join(base, unquote(ruta_relativa)))
     if not os.path.exists(ruta_absoluta):
         print(f"  [Advertencia] No se encontró la imagen '{ruta_relativa}' ({ruta_absoluta}).")
     return Path(ruta_absoluta).as_uri()
