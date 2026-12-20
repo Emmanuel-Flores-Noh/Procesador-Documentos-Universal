@@ -78,6 +78,7 @@ pdu estructura docs/MiProyecto --no-confirmation   # o -nc / -y
 |-----------------------------|-------------------------------------------------------|
 | `PDU_DATA_DIR`              | Directorio de datos (estilos, binarios).              |
 | `PDU_JOBS`                  | Diagramas compilados en paralelo por defecto.         |
+| `PDU_ESCALA_PNG`            | Escala de los PNG de diagramas (por defecto 3).       |
 | `MMDC_PATH`, `PDU_BIN`      | Ruta de Mermaid CLI o carpeta que lo contiene.        |
 | `PUPPETEER_EXECUTABLE_PATH` | Navegador que usa Mermaid CLI.                        |
 | `DRAWIO_PATH`               | Ruta del ejecutable de draw.io Desktop.               |

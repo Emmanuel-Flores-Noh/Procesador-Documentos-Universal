@@ -81,6 +81,7 @@ reglas de salida:
 variables de entorno:
   PDU_DATA_DIR                  directorio de datos (estilos/, bin/)
   PDU_JOBS                      diagramas compilados en paralelo por defecto
+  PDU_ESCALA_PNG                escala de los PNG de diagramas (por defecto 3)
   MMDC_PATH, PDU_BIN            ruta de Mermaid CLI o carpeta que lo contiene
   DRAWIO_PATH                   ruta del ejecutable de draw.io Desktop
   PUPPETEER_EXECUTABLE_PATH     navegador usado por Mermaid CLI

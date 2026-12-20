@@ -9,6 +9,26 @@ from concurrent.futures import ThreadPoolExecutor
 from .entorno import buscar_drawio, buscar_mmdc, prefijo_sin_pantalla
 
 TRABAJOS_MAXIMOS_POR_DEFECTO = 4
+ESCALA_PNG_POR_DEFECTO = 3.0
+
+
+def escala_png() -> float:
+    """Factor de escala de los PNG: $PDU_ESCALA_PNG o 3.
+
+    A escala 1 Mermaid y draw.io rasterizan a 96 ppp (unos 800 px de ancho),
+    lo que deja los PNG borrosos e ilegibles al ampliarlos o imprimirlos.
+    PDF y SVG son vectoriales y no se ven afectados.
+    """
+    valor = os.environ.get("PDU_ESCALA_PNG", "").strip().replace(",", ".")
+    try:
+        escala = float(valor)
+    except ValueError:
+        return ESCALA_PNG_POR_DEFECTO
+    return escala if 0 < escala <= 10 else ESCALA_PNG_POR_DEFECTO
+
+
+def _formato_escala(escala: float) -> str:
+    return f"{escala:g}"
 
 
 def trabajos_por_defecto() -> int:
@@ -21,6 +41,8 @@ def trabajos_por_defecto() -> int:
 
 def _ejecutar_mmdc(mmdc: str, config: str, entrada: str, salida: str, config_mermaid: str | None = None) -> None:
     comando = [mmdc, "-q", "-p", config, "-i", entrada, "-o", salida, "-b", "transparent"]
+    if salida.lower().endswith(".png"):
+        comando += ["-s", _formato_escala(escala_png())]
     if config_mermaid:
         comando += ["-c", config_mermaid]
     resultado = subprocess.run(
@@ -89,7 +111,7 @@ def _ejecutar_drawio(drawio: str, entrada: str, salida: str) -> None:
         *prefijo_sin_pantalla(), drawio, "--export", "--format", formato, "--page-index", "1", "--theme", "light",
     ]
     if formato == "png":
-        comando.append("--transparent")
+        comando += ["--transparent", "--scale", _formato_escala(escala_png())]
     elif formato == "pdf":
         comando.append("--crop")  # página del tamaño del diagrama, no A4
     comando += ["--output", salida, entrada]
